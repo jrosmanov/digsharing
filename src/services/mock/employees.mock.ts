@@ -53,7 +53,7 @@ export const MOCK_EMPLOYEES: Employee[] = [
     position: 'Junior Frontend Developer',
     skills: [
       sk('sk_d1', 'React', 'technical', 'mid', 2, true),
-      sk('sk_d2', 'TypeScript', 'technical', 'junior', 1, false),
+      sk('sk_d2', 'TypeScript', 'technical', 'entry', 1, false),
       sk('sk_d3', 'CSS', 'technical', 'mid', 2, true),
     ],
     performanceScore: 78,
