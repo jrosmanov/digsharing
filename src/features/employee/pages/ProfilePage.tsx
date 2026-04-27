@@ -7,6 +7,39 @@ import { cn } from '@/utils/cn'
 
 const TABS = ['Skills', 'Experience', 'Allocations', 'Performance'] as const
 
+const MOCK_EXPERIENCE = [
+  {
+    role: 'Junior Frontend Developer',
+    company: 'AZAL (Azerbaijan Airlines)',
+    period: '2023 – Present',
+    description: 'Building internal portals and redesigning the passenger-facing booking UI using React and TypeScript.',
+    isHolding: true,
+  },
+  {
+    role: 'Intern Software Developer',
+    company: 'Kapital Bank',
+    period: '2022 – 2023',
+    description: 'Contributed to the mobile banking front-end team using Vue.js and REST API integrations.',
+    isHolding: false,
+  },
+]
+
+const MOCK_KPI = [
+  { label: 'Code Review Quality', value: 82 },
+  { label: 'Sprint Velocity', value: 74 },
+  { label: 'Bug Resolution Rate', value: 90 },
+  { label: 'Peer Collaboration', value: 88 },
+]
+
+const MOCK_FEEDBACK = [
+  {
+    manager: 'Rauf Məmmədov',
+    role: 'Engineering Manager',
+    content: 'Shows strong ownership of tasks and proactive communication. Good candidate for a mid-level promotion in the next cycle.',
+    date: 'Oct 2024',
+  },
+]
+
 export default function ProfilePage() {
   const user = useAuthStore((s) => s.user)
   const updateProfile = useAuthStore((s) => s.updateProfile)
@@ -58,7 +91,7 @@ export default function ProfilePage() {
           </div>
         </div>
       </div>
-      
+
       <Modal open={isEditOpen} onClose={() => setIsEditOpen(false)} title="Edit Profile">
         <div className="space-y-4">
           <Input label="First Name" value={formData.firstName} onChange={(e) => setFormData({...formData, firstName: e.target.value})} />
@@ -100,11 +133,39 @@ export default function ProfilePage() {
       ) : null}
 
       {tab === 'Experience' ? (
-        <Card>
-          <p className="text-sm text-fg-secondary">
-            Timeline mock — add achievements and roles in production.
-          </p>
-        </Card>
+        <div className="space-y-0 relative pl-2">
+          <div className="absolute left-4 top-2 bottom-2 w-0.5 bg-border" />
+          {MOCK_EXPERIENCE.map((exp, i) => (
+            <div key={i} className="relative pl-10 pb-6 last:pb-0">
+              <div className={cn(
+                'absolute left-0 top-1.5 h-5 w-5 rounded-full border-2 border-white shadow-sm z-10',
+                exp.isHolding ? 'bg-primary' : 'bg-fg-muted',
+              )} />
+              <Card className={cn(
+                'border transition-all',
+                exp.isHolding
+                  ? 'bg-primary/5 border-primary/20 ring-1 ring-primary/5'
+                  : 'bg-surface border-border',
+              )}>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                  <h4 className="font-bold text-fg flex items-center gap-2">
+                    {exp.role}
+                    {exp.isHolding && (
+                      <Badge className="bg-primary text-white text-[10px] h-5 px-1.5 uppercase font-bold tracking-tighter">
+                        Holding
+                      </Badge>
+                    )}
+                  </h4>
+                  <span className="text-xs font-bold text-fg-muted bg-surface-2 px-2 py-0.5 rounded-full border border-border">
+                    {exp.period}
+                  </span>
+                </div>
+                <p className="text-sm font-semibold text-primary mb-2">{exp.company}</p>
+                <p className="text-sm text-fg-secondary leading-relaxed">{exp.description}</p>
+              </Card>
+            </div>
+          ))}
+        </div>
       ) : null}
 
       {tab === 'Allocations' ? (
@@ -125,11 +186,42 @@ export default function ProfilePage() {
       ) : null}
 
       {tab === 'Performance' ? (
-        <Card>
-          <p className="text-sm text-fg-secondary">
-            KPI breakdown and manager feedback would appear here.
-          </p>
-        </Card>
+        <div className="space-y-4">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {MOCK_KPI.map((k) => (
+              <Card key={k.label}>
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-sm font-medium text-fg">{k.label}</span>
+                  <span className={cn(
+                    'text-sm font-mono font-bold',
+                    k.value >= 80 ? 'text-success' : k.value >= 60 ? 'text-warning' : 'text-danger',
+                  )}>
+                    {k.value}%
+                  </span>
+                </div>
+                <Progress
+                  value={k.value}
+                  barClassName={k.value >= 80 ? 'bg-success' : k.value >= 60 ? 'bg-warning' : 'bg-danger'}
+                />
+              </Card>
+            ))}
+          </div>
+          <Card>
+            <h4 className="font-semibold text-fg mb-3">Manager Feedback</h4>
+            {MOCK_FEEDBACK.map((fb, i) => (
+              <div key={i} className="rounded-lg bg-surface-2 border border-border p-4">
+                <p className="text-sm text-fg italic mb-3">"{fb.content}"</p>
+                <div className="flex justify-between items-center border-t border-border/50 pt-2">
+                  <div>
+                    <p className="text-sm font-bold text-fg">{fb.manager}</p>
+                    <p className="text-xs text-fg-muted">{fb.role}</p>
+                  </div>
+                  <span className="text-xs font-bold text-fg-muted">{fb.date}</span>
+                </div>
+              </div>
+            ))}
+          </Card>
+        </div>
       ) : null}
     </div>
   )
