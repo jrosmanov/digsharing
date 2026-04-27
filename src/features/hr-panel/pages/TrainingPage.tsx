@@ -127,7 +127,7 @@ export default function TrainingPage() {
 
       <div className="space-y-4">
         {plans.map((p) => {
-          const st = STATUS_LABELS[p.status]
+          const st = STATUS_LABELS[p.status] ?? { label: p.status, variant: 'muted' as const }
           return (
             <Card
               key={p.id}
